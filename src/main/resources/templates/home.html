@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Phong cách riêng')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main>
+    <section class="hero" id="collection">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="story-dot"></span> BỘ SƯU TẬP MỚI · 2026</p>
+            <h1>Phong cách<br>là <em>chính bạn.</em></h1>
+            <p class="hero-lead">Khám phá những thiết kế hiện đại, thanh lịch và được tạo nên để đồng hành cùng bạn mỗi ngày.</p>
+            <a class="button" th:href="@{/login}" th:if="${currentUser == null}">Khám phá ngay <span aria-hidden="true">↗</span></a>
+            <a class="button" th:href="@{/dashboard}" th:if="${currentUser != null}">Vào tài khoản <span aria-hidden="true">↗</span></a>
+            <div class="hero-caption"><span>01 / 03</span><span class="caption-line"></span><span>THE EVERYDAY EDIT</span></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Ảnh thời trang minh họa bộ sưu tập">
+            <div class="art-frame"><div class="art-sun"></div><div class="art-figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-skirt"></div></div><div class="art-leaf leaf-a"></div><div class="art-leaf leaf-b"></div></div>
+            <span class="art-label">ELEGANCE<br>IN MOTION</span>
+            <span class="art-number">26</span>
+        </div>
+    </section>
+    <section class="feature-strip" id="story">
+        <div><span class="feature-number">01</span><span><strong>Thiết kế tinh tế</strong><small>Đường nét tối giản, dễ ứng dụng</small></span></div>
+        <div><span class="feature-number">02</span><span><strong>Chất liệu chọn lọc</strong><small>Thoải mái trong từng chuyển động</small></span></div>
+        <div><span class="feature-number">03</span><span><strong>Dấu ấn của bạn</strong><small>Tự tin với phong cách riêng</small></span></div>
+    </section>
+</main>
+<footer class="site-footer"><span>UTE FASHION HOUSE</span><span>THỜI TRANG · PHONG CÁCH · CẢM HỨNG</span></footer>
+</body>
+</html>
