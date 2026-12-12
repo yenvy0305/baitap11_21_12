@@ -12,10 +12,12 @@
             <p class="muted">Tài khoản của bạn đã đăng nhập an toàn. Những trải nghiệm thành viên sẽ sớm được cập nhật tại đây.</p>
             <div class="account-meta"><span class="status-dot"></span> ĐANG HOẠT ĐỘNG <span class="meta-divider">·</span> <span th:text="${currentUser.roleName}">USER</span></div>
         </div>
-        <div class="welcome-seal"><span>U</span><small>YOUR<br>STYLE<br>JOURNEY</small></div>
+        <div class="welcome-seal" th:if="${currentUser.images == null or #strings.isEmpty(currentUser.images)}"><span>U</span><small>YOUR<br>STYLE<br>JOURNEY</small></div>
+        <img class="welcome-avatar" th:if="${currentUser.images != null and !#strings.isEmpty(currentUser.images)}" th:src="${currentUser.images}" alt="Ảnh đại diện">
     </section>
     <section class="account-details">
         <div><span class="detail-label">HỌ VÀ TÊN</span><strong th:text="${currentUser.fullName}">UTE Fashion Admin</strong></div>
+        <div><span class="detail-label">TÊN ĐĂNG NHẬP</span><strong th:text="${currentUser.username}">admin</strong></div>
         <div><span class="detail-label">EMAIL ĐĂNG NHẬP</span><strong th:text="${currentUser.email}">admin@utefashion.local</strong></div>
         <div><span class="detail-label">VAI TRÒ</span><strong th:text="${currentUser.roleName}">ADMIN</strong></div>
     </section>

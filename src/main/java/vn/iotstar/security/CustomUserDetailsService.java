@@ -18,15 +18,13 @@ public class CustomUserDetailsService implements UserDetailsService {
 	}
 
 	@Override
-	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-		User user = userRepository.findByEmailIgnoreCase(email.trim())
+	public UserDetails loadUserByUsername(String login) throws UsernameNotFoundException {
+		String normalizedLogin = login.trim();
+		User user = userRepository.findByUsernameIgnoreCaseOrEmailIgnoreCase(normalizedLogin, normalizedLogin)
 				.orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy tài khoản."));
 
-		return org.springframework.security.core.userdetails.User
-				.withUsername(user.getEmail())
-				.password(user.getPassword())
-				.roles(user.getRole().getName())
-				.disabled(!user.isEnabled())
-				.build();
+		return new CustomUserDetails(
+				user.getId(), user.getUsername(), user.getEmail(), user.getPassword(),
+				user.getFullName(), user.getImages(), user.getRole().getName(), user.isEnabled());
 	}
 }

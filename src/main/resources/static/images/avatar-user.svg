@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ảnh đại diện thành viên">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0dfbd"/>
+      <stop offset="1" stop-color="#c6d9ce"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bd8c63"/>
+      <stop offset="1" stop-color="#916442"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#bg)"/>
+  <path d="M49 65c-3-31 11-49 32-49 22 0 36 20 31 51l-9 33H57Z" fill="#382b25"/>
+  <ellipse cx="80" cy="62" rx="27" ry="34" fill="#d7a987"/>
+  <path d="M52 62c0-27 12-43 30-43 16 0 28 14 29 39-10-6-16-15-19-24-9 12-22 20-40 22Z" fill="#382b25"/>
+  <path d="M29 155c5-37 22-56 51-56s46 19 51 56" fill="url(#jacket)"/>
+  <path d="m66 101 14 20 14-20" fill="#f8f1e3"/>
+  <path d="M80 121v34" stroke="#e4d3b3" stroke-width="2"/>
+  <circle cx="80" cy="80" r="73" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="2"/>
+</svg>

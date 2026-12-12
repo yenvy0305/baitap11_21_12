@@ -19,7 +19,8 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "users", uniqueConstraints = {
-		@UniqueConstraint(name = "uk_users_email", columnNames = "email")
+		@UniqueConstraint(name = "uk_users_email", columnNames = "email"),
+		@UniqueConstraint(name = "uk_users_username", columnNames = "username")
 })
 @Getter
 @Setter
@@ -30,7 +31,12 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, unique = true, length = 120)
+	// The default allows Hibernate to add this column to a populated VD1 database.
+	@Column(nullable = false, length = 50,
+			columnDefinition = "varchar(50) not null default ''")
+	private String username;
+
+	@Column(nullable = false, length = 120)
 	private String email;
 
 	@Column(nullable = false, length = 100)
@@ -38,6 +44,9 @@ public class User {
 
 	@Column(name = "full_name", nullable = false, length = 150)
 	private String fullName;
+
+	@Column(length = 500)
+	private String images;
 
 	@Column(nullable = false)
 	private boolean enabled = true;

@@ -19,23 +19,51 @@ public class DataInitializer {
 			RoleRepository roleRepository,
 			UserRepository userRepository,
 			PasswordEncoder passwordEncoder,
+			@Value("${app.seed.admin.username:admin}") String adminUsername,
 			@Value("${app.seed.admin.email}") String adminEmail,
-			@Value("${app.seed.admin.password}") String adminPassword) {
+			@Value("${app.seed.admin.password}") String adminPassword,
+			@Value("${app.seed.user.username:user01}") String userUsername,
+			@Value("${app.seed.user.email:user01@utefashion.local}") String userEmail,
+			@Value("${app.seed.user.password:MemberDemo123!}") String userPassword) {
 		return args -> {
-			roleRepository.findByNameIgnoreCase("USER")
+			Role userRole = roleRepository.findByNameIgnoreCase("USER")
 					.orElseGet(() -> roleRepository.save(new Role("USER")));
 			Role adminRole = roleRepository.findByNameIgnoreCase("ADMIN")
 					.orElseGet(() -> roleRepository.save(new Role("ADMIN")));
 
-			if (!userRepository.existsByEmailIgnoreCase(adminEmail)) {
-				User admin = new User();
+			User admin = userRepository.findByEmailIgnoreCase(adminEmail).orElse(null);
+			if (admin == null) {
+				admin = new User();
 				admin.setEmail(adminEmail.trim().toLowerCase());
 				admin.setFullName("UTE Fashion Admin");
 				admin.setPassword(passwordEncoder.encode(adminPassword));
 				admin.setRole(adminRole);
 				admin.setEnabled(true);
-				userRepository.save(admin);
 			}
+			if (admin.getUsername() == null || admin.getUsername().isBlank()) {
+				admin.setUsername(adminUsername.trim().toLowerCase());
+			}
+			if (admin.getImages() == null || admin.getImages().isBlank()) {
+				admin.setImages("/images/avatar-admin.svg");
+			}
+			userRepository.save(admin);
+
+			User sampleUser = userRepository.findByEmailIgnoreCase(userEmail).orElse(null);
+			if (sampleUser == null) {
+				sampleUser = new User();
+				sampleUser.setEmail(userEmail.trim().toLowerCase());
+				sampleUser.setFullName("Nguyễn Hữu Trung");
+				sampleUser.setPassword(passwordEncoder.encode(userPassword));
+				sampleUser.setRole(userRole);
+				sampleUser.setEnabled(true);
+			}
+			if (sampleUser.getUsername() == null || sampleUser.getUsername().isBlank()) {
+				sampleUser.setUsername(userUsername.trim().toLowerCase());
+			}
+			if (sampleUser.getImages() == null || sampleUser.getImages().isBlank()) {
+				sampleUser.setImages("/images/avatar-user.svg");
+			}
+			userRepository.save(sampleUser);
 		};
 	}
 }

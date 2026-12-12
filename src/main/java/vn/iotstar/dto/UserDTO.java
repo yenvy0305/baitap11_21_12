@@ -12,12 +12,16 @@ import lombok.Setter;
 public class UserDTO {
 	private Long id;
 
+	@NotBlank
+	private String username;
+
 	@Email
 	@NotBlank
 	private String email;
 
 	@NotBlank
 	private String fullName;
+	private String images;
 
 	private Long roleId;
 	private String roleName;

@@ -28,7 +28,8 @@ public class CurrentUserAdvice {
 			return;
 		}
 
-		UserDTO currentUser = userRepository.findByEmailIgnoreCase(authentication.getName())
+		String login = authentication.getName();
+		UserDTO currentUser = userRepository.findByUsernameIgnoreCaseOrEmailIgnoreCase(login, login)
 				.map(userMapper::toDto)
 				.orElse(null);
 		model.addAttribute("currentUser", currentUser);

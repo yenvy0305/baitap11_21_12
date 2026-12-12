@@ -28,7 +28,7 @@ public class SecurityConfig {
 			.formLogin(form -> form
 				.loginPage("/login")
 				.loginProcessingUrl("/login")
-				.usernameParameter("email")
+				.usernameParameter("username")
 				.passwordParameter("password")
 				.defaultSuccessUrl("/dashboard", true)
 				.failureUrl("/login?error=true")
