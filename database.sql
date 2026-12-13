@@ -31,20 +31,36 @@ CREATE TABLE IF NOT EXISTS users (
         FOREIGN KEY (role_id) REFERENCES roles (id)
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS categories (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(500) NULL,
+    active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    CONSTRAINT uk_categories_name UNIQUE (name)
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS products (
     id BIGINT NOT NULL AUTO_INCREMENT,
     name VARCHAR(200) NOT NULL,
     description VARCHAR(2000) NULL,
     price DECIMAL(12,2) NOT NULL,
+    stock_quantity INT NOT NULL DEFAULT 0,
+    status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE',
     image_url VARCHAR(1000) NULL,
     image_public_id VARCHAR(255) NULL,
     user_id BIGINT NOT NULL,
+    category_id BIGINT NULL,
     created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     PRIMARY KEY (id),
     INDEX idx_products_name (name),
     INDEX idx_products_user_id (user_id),
+    INDEX idx_products_category_id (category_id),
     CONSTRAINT fk_products_user
-        FOREIGN KEY (user_id) REFERENCES users (id)
+        FOREIGN KEY (user_id) REFERENCES users (id),
+    CONSTRAINT fk_products_category
+        FOREIGN KEY (category_id) REFERENCES categories (id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS otp_tokens (

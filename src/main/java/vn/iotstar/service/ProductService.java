@@ -7,6 +7,7 @@ import vn.iotstar.dto.ProductDTO;
 
 public interface ProductService {
 	Page<ProductDTO> findAll(String keyword, int page, int size);
+	Page<ProductDTO> findCatalog(String keyword, Long categoryId, int page, int size);
 	ProductDTO findById(Long id);
 	ProductDTO create(ProductDTO dto, Long ownerId, MultipartFile image);
 	ProductDTO update(Long id, ProductDTO dto, MultipartFile image);

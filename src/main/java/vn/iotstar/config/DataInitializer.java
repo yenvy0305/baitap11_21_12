@@ -7,7 +7,12 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import vn.iotstar.entity.Role;
+import vn.iotstar.entity.Category;
+import vn.iotstar.entity.Product;
+import vn.iotstar.entity.ProductStatus;
 import vn.iotstar.entity.User;
+import vn.iotstar.repository.CategoryRepository;
+import vn.iotstar.repository.ProductRepository;
 import vn.iotstar.repository.RoleRepository;
 import vn.iotstar.repository.UserRepository;
 
@@ -18,6 +23,8 @@ public class DataInitializer {
 	CommandLineRunner initializeLoginDemo(
 			RoleRepository roleRepository,
 			UserRepository userRepository,
+			CategoryRepository categoryRepository,
+			ProductRepository productRepository,
 			PasswordEncoder passwordEncoder,
 			@Value("${app.seed.admin.username:admin}") String adminUsername,
 			@Value("${app.seed.admin.email}") String adminEmail,
@@ -30,6 +37,22 @@ public class DataInitializer {
 					.orElseGet(() -> roleRepository.save(new Role("USER")));
 			Role adminRole = roleRepository.findByNameIgnoreCase("ADMIN")
 					.orElseGet(() -> roleRepository.save(new Role("ADMIN")));
+
+			Category uncategorized = categoryRepository.findByNameIgnoreCase("Chưa phân loại")
+					.orElseGet(() -> {
+						Category category = new Category();
+						category.setName("Chưa phân loại");
+						category.setDescription("Danh mục mặc định cho sản phẩm cũ.");
+						return categoryRepository.save(category);
+					});
+			java.util.List<Product> legacyProducts = productRepository.findAllByCategoryIsNull();
+			for (Product product : legacyProducts) {
+				product.setCategory(uncategorized);
+				if (product.getStockQuantity() == 0) {
+					product.setStatus(ProductStatus.OUT_OF_STOCK);
+				}
+			}
+			productRepository.saveAll(legacyProducts);
 
 			User admin = userRepository.findByEmailIgnoreCase(adminEmail).orElse(null);
 			if (admin == null) {

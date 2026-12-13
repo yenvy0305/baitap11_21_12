@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -41,6 +43,13 @@ public class Product {
 	@Column(nullable = false, precision = 12, scale = 2)
 	private BigDecimal price;
 
+	@Column(name = "stock_quantity", nullable = false, columnDefinition = "int not null default 0")
+	private int stockQuantity;
+
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 30, columnDefinition = "varchar(30) not null default 'ACTIVE'")
+	private ProductStatus status = ProductStatus.ACTIVE;
+
 	@Column(length = 1000)
 	private String imageUrl;
 
@@ -50,6 +59,10 @@ public class Product {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "user_id", nullable = false)
 	private User user;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "category_id")
+	private Category category;
 
 	@Column(nullable = false, updatable = false)
 	private LocalDateTime createdAt;

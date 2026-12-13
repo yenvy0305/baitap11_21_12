@@ -28,8 +28,8 @@ public class SecurityConfig {
 				.requestMatchers("/", "/login", "/register", "/verify-otp", "/resend-register-otp",
 						"/forgot-password", "/reset-password", "/css/**", "/js/**", "/images/**",
 						"/uploads/avatars/**", "/error", "/access-denied", "/favicon.ico").permitAll()
-				.requestMatchers("/users/**").hasRole("ADMIN")
-				.requestMatchers("/products/**").authenticated()
+				.requestMatchers("/categories/**", "/users/**").hasRole("ADMIN")
+				.requestMatchers("/products/**").hasRole("ADMIN")
 				.requestMatchers("/dashboard").authenticated()
 				.anyRequest().authenticated())
 			.formLogin(form -> form

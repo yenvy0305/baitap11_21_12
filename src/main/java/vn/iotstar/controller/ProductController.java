@@ -16,20 +16,27 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.beans.factory.annotation.Value;
+import java.util.ArrayList;
+import java.util.List;
 
+import vn.iotstar.dto.CategoryDTO;
 import vn.iotstar.dto.ProductDTO;
+import vn.iotstar.entity.ProductStatus;
 import vn.iotstar.security.CustomUserDetails;
+import vn.iotstar.service.CategoryService;
 import vn.iotstar.service.ProductService;
 
 @Controller
 @RequestMapping("/products")
 public class ProductController {
 	private final ProductService productService;
+	private final CategoryService categoryService;
 	private final boolean cloudinaryEnabled;
 
-	public ProductController(ProductService productService,
+	public ProductController(ProductService productService, CategoryService categoryService,
 			@Value("${cloudinary.enabled:false}") boolean cloudinaryEnabled) {
 		this.productService = productService;
+		this.categoryService = categoryService;
 		this.cloudinaryEnabled = cloudinaryEnabled;
 	}
 
@@ -47,7 +54,7 @@ public class ProductController {
 	public String create(Model model) {
 		model.addAttribute("productDTO", new ProductDTO());
 		model.addAttribute("mode", "create");
-		model.addAttribute("cloudinaryEnabled", cloudinaryEnabled);
+		addFormOptions(model, null);
 		return "products/form";
 	}
 
@@ -58,7 +65,7 @@ public class ProductController {
 			Model model, RedirectAttributes redirect) {
 		if (result.hasErrors()) {
 			model.addAttribute("mode", "create");
-			model.addAttribute("cloudinaryEnabled", cloudinaryEnabled);
+			addFormOptions(model, dto.getCategoryId());
 			return "products/form";
 		}
 		try {
@@ -68,7 +75,7 @@ public class ProductController {
 		} catch (IllegalArgumentException | IllegalStateException ex) {
 			result.reject("product.error", ex.getMessage());
 			model.addAttribute("mode", "create");
-			model.addAttribute("cloudinaryEnabled", cloudinaryEnabled);
+			addFormOptions(model, dto.getCategoryId());
 			return "products/form";
 		}
 	}
@@ -80,7 +87,7 @@ public class ProductController {
 		ensureCanManage(dto, currentUser);
 		model.addAttribute("productDTO", dto);
 		model.addAttribute("mode", "edit");
-		model.addAttribute("cloudinaryEnabled", cloudinaryEnabled);
+		addFormOptions(model, dto.getCategoryId());
 		return "products/form";
 	}
 
@@ -94,7 +101,7 @@ public class ProductController {
 		if (result.hasErrors()) {
 			model.addAttribute("mode", "edit");
 			model.addAttribute("productDTO", existing);
-			model.addAttribute("cloudinaryEnabled", cloudinaryEnabled);
+			addFormOptions(model, existing.getCategoryId());
 			return "products/form";
 		}
 		try {
@@ -105,7 +112,7 @@ public class ProductController {
 			result.reject("product.error", ex.getMessage());
 			model.addAttribute("mode", "edit");
 			model.addAttribute("productDTO", existing);
-			model.addAttribute("cloudinaryEnabled", cloudinaryEnabled);
+			addFormOptions(model, existing.getCategoryId());
 			return "products/form";
 		}
 	}
@@ -130,5 +137,15 @@ public class ProductController {
 		if (!admin && !product.getUserId().equals(currentUser.getId())) {
 			throw new AccessDeniedException("Bạn chỉ được quản lý sản phẩm của mình.");
 		}
+	}
+
+	private void addFormOptions(Model model, Long selectedCategoryId) {
+		List<CategoryDTO> categories = new ArrayList<>(categoryService.findActive());
+		if (selectedCategoryId != null && categories.stream().noneMatch(c -> selectedCategoryId.equals(c.getId()))) {
+			categories.add(0, categoryService.findById(selectedCategoryId));
+		}
+		model.addAttribute("categories", categories);
+		model.addAttribute("statuses", ProductStatus.values());
+		model.addAttribute("cloudinaryEnabled", cloudinaryEnabled);
 	}
 }

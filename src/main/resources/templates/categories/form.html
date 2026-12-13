@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Thông tin danh mục')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="form-page">
+    <a class="text-link" th:href="@{/categories}">← Quay lại danh mục</a>
+    <section class="form-card">
+        <p class="eyebrow">UTE FASHION · ADMIN</p>
+        <h1 th:text="${mode == 'create' ? 'Thêm danh mục' : 'Chỉnh sửa danh mục'}">Danh mục</h1>
+        <div class="alert alert-error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+        <form th:object="${categoryDTO}" th:action="${mode == 'create'} ? @{/categories/create} : @{/categories/edit/{id}(id=${categoryDTO.id})}" method="post" class="data-form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label for="name">Tên danh mục</label><input id="name" type="text" th:field="*{name}" maxlength="100" required>
+            <small class="field-error" th:errors="*{name}"></small>
+            <label for="description">Mô tả</label><textarea id="description" rows="4" th:field="*{description}" maxlength="500"></textarea>
+            <label class="check-row" th:if="${mode == 'edit'}"><input type="checkbox" th:field="*{active}"> Danh mục đang hoạt động</label>
+            <small class="muted" th:if="${mode == 'edit' and categoryDTO.productCount > 0}">Danh mục đang được sản phẩm sử dụng; có thể ngưng hoạt động nhưng không thể xóa.</small>
+            <div class="form-actions"><button class="button" type="submit" th:text="${mode == 'create' ? 'Tạo danh mục' : 'Lưu thay đổi'}">Lưu</button><a class="button button-outline" th:href="@{/categories}">Hủy</a></div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

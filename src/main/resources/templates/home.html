@@ -9,8 +9,10 @@
             <p class="eyebrow"><span class="story-dot"></span> BỘ SƯU TẬP MỚI · 2026</p>
             <h1>Phong cách<br>là <em>chính bạn.</em></h1>
             <p class="hero-lead">Khám phá những thiết kế hiện đại, thanh lịch và được tạo nên để đồng hành cùng bạn mỗi ngày.</p>
-            <a class="button" th:href="@{/login}" th:if="${currentUser == null}">Khám phá ngay <span aria-hidden="true">↗</span></a>
-            <a class="button" th:href="@{/dashboard}" th:if="${currentUser != null}">Vào tài khoản <span aria-hidden="true">↗</span></a>
+            <div class="hero-actions">
+                <a class="button" th:href="@{/login}" th:if="${currentUser == null}">Khám phá ngay <span aria-hidden="true">↗</span></a>
+                <a class="button" th:href="@{/dashboard}" th:if="${currentUser != null}">Vào tài khoản <span aria-hidden="true">↗</span></a>
+            </div>
             <div class="hero-caption"><span>01 / 03</span><span class="caption-line"></span><span>THE EVERYDAY EDIT</span></div>
         </div>
         <div class="hero-art" role="img" aria-label="Ảnh thời trang minh họa bộ sưu tập">
@@ -18,6 +20,45 @@
             <span class="art-label">ELEGANCE<br>IN MOTION</span>
             <span class="art-number">26</span>
         </div>
+    </section>
+    <section class="store-catalog" id="catalog">
+        <div class="catalog-heading">
+            <div><p class="eyebrow">UTE FASHION · CATALOG</p><h2>Khám phá sản phẩm</h2><p class="muted">Tìm kiếm và lọc những thiết kế đang có trong cửa hàng.</p></div>
+            <span class="result-count" th:text="${catalogProducts.totalElements} + ' sản phẩm'">0 sản phẩm</span>
+        </div>
+        <form class="catalog-filters" th:action="@{/}" method="get">
+            <input type="search" name="keyword" th:value="${keyword}" placeholder="Tìm tên, mô tả hoặc danh mục…" aria-label="Tìm sản phẩm">
+            <select name="categoryId" aria-label="Lọc theo danh mục">
+                <option value="">Tất cả danh mục</option>
+                <option th:each="category : ${catalogCategories}" th:value="${category.id}" th:text="${category.name}" th:selected="${selectedCategoryId != null and selectedCategoryId == category.id}">Danh mục</option>
+            </select>
+            <input type="hidden" name="size" th:value="${size}">
+            <button class="button" type="submit">Tìm / lọc</button>
+            <a class="catalog-reset" th:href="@{/#catalog}">Xóa lọc</a>
+        </form>
+        <div class="catalog-grid" th:if="${!catalogProducts.empty}">
+            <article class="catalog-card" th:each="product : ${catalogProducts.content}">
+                <div class="catalog-card-image">
+                    <img th:src="${product.imageUrl != null ? product.imageUrl : '/images/product-placeholder.svg'}" th:alt="${product.name}">
+                    <span class="catalog-status is-out" th:if="${product.status.name() == 'OUT_OF_STOCK'}">Hết hàng</span>
+                </div>
+                <div class="catalog-card-body">
+                    <small class="catalog-category" th:text="${product.categoryName != null ? product.categoryName : 'Chưa phân loại'}">Danh mục</small>
+                    <h3 th:text="${product.name}">Tên sản phẩm</h3>
+                    <p class="catalog-description" th:text="${product.description != null and !#strings.isEmpty(product.description) ? product.description : 'Thiết kế dành cho phong cách riêng của bạn.'}">Mô tả sản phẩm</p>
+                    <div class="catalog-card-footer">
+                        <strong th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', 0, 'POINT')} + ' ₫'">0 ₫</strong>
+                        <span th:text="${product.stockQuantity} + ' sản phẩm'">0 sản phẩm</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="catalog-empty" th:if="${catalogProducts.empty}">Chưa có sản phẩm phù hợp. Hãy thử từ khóa hoặc danh mục khác.</div>
+        <nav class="pagination" th:if="${catalogProducts.totalPages > 1}" aria-label="Phân trang sản phẩm">
+            <a th:if="${catalogProducts.hasPrevious()}" th:href="@{/(page=${catalogProducts.number - 1},size=${size},keyword=${keyword},categoryId=${selectedCategoryId})}">‹</a>
+            <a th:each="p : ${#numbers.sequence(0, catalogProducts.totalPages - 1)}" th:href="@{/(page=${p},size=${size},keyword=${keyword},categoryId=${selectedCategoryId})}" th:text="${p + 1}" th:classappend="${p == catalogProducts.number ? ' is-current' : ''}">1</a>
+            <a th:if="${catalogProducts.hasNext()}" th:href="@{/(page=${catalogProducts.number + 1},size=${size},keyword=${keyword},categoryId=${selectedCategoryId})}">›</a>
+        </nav>
     </section>
     <section class="feature-strip" id="story">
         <div><span class="feature-number">01</span><span><strong>Thiết kế tinh tế</strong><small>Đường nét tối giản, dễ ứng dụng</small></span></div>

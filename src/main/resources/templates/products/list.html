@@ -11,21 +11,24 @@
     <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
     <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
     <div class="management-toolbar">
-        <form th:action="@{/products}" method="get" class="search-form"><input type="search" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên hoặc mô tả sản phẩm…"><input type="hidden" name="size" th:value="${size}"><button class="button" type="submit">Tìm kiếm</button></form>
+        <form th:action="@{/products}" method="get" class="search-form"><input type="search" name="keyword" th:value="${keyword}" placeholder="Tìm tên, mô tả hoặc danh mục…"><input type="hidden" name="size" th:value="${size}"><button class="button" type="submit">Tìm kiếm</button></form>
         <span class="result-count" th:text="${products.totalElements} + ' sản phẩm'"></span>
     </div>
     <div class="table-card">
         <table class="data-table product-table">
-            <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Người tạo</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead>
+            <thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Tồn kho</th><th>Trạng thái</th><th>Người tạo</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead>
             <tbody>
             <tr th:each="p : ${products.content}">
                 <td><div class="product-cell"><img class="product-thumb" th:src="${p.imageUrl != null ? p.imageUrl : '/images/product-placeholder.svg'}" alt=""><span><strong th:text="${p.name}">Tên sản phẩm</strong><small class="description-preview" th:text="${p.description}">Mô tả</small></span></div></td>
+                <td th:text="${p.categoryName != null ? p.categoryName : 'Chưa phân loại'}">Danh mục</td>
                 <td class="price-cell" th:text="${#numbers.formatDecimal(p.price, 1, 'COMMA', 0, 'POINT')} + ' ₫'">0 ₫</td>
+                <td th:text="${p.stockQuantity}">0</td>
+                <td><span class="status-pill" th:classappend="${p.status.name() == 'ACTIVE' ? ' is-active' : (p.status.name() == 'OUT_OF_STOCK' ? ' is-out' : ' is-inactive')}" th:text="${p.status.label}">Trạng thái</span></td>
                 <td th:text="${p.username}">user</td>
                 <td th:text="${#temporals.format(p.createdAt, 'dd/MM/yyyy')}">01/01/2026</td>
                 <td><div class="row-actions" th:if="${currentUser.roleName == 'ADMIN' or currentUser.id == p.userId}"><a th:href="@{/products/edit/{id}(id=${p.id})}">Sửa</a><form th:action="@{/products/delete/{id}(id=${p.id})}" method="post" onsubmit="return confirm('Xóa sản phẩm này?')"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit" class="danger-text">Xóa</button></form></div></td>
             </tr>
-            <tr th:if="${products.empty}"><td colspan="5" class="empty-state">Chưa có sản phẩm. Hãy thêm sản phẩm đầu tiên.</td></tr>
+            <tr th:if="${products.empty}"><td colspan="8" class="empty-state">Chưa có sản phẩm. Hãy thêm sản phẩm đầu tiên.</td></tr>
             </tbody>
         </table>
     </div>

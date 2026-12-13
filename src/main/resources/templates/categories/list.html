@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Danh mục sản phẩm')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="management-page">
+    <div class="page-heading">
+        <div><p class="eyebrow">UTE FASHION · ADMIN</p><h1>Danh mục sản phẩm</h1><p class="muted">Tạo nhóm sản phẩm để chọn khi thêm hoặc sửa sản phẩm.</p></div>
+        <a class="button" th:href="@{/categories/create}">Thêm danh mục <span aria-hidden="true">＋</span></a>
+    </div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="management-toolbar">
+        <form th:action="@{/categories}" method="get" class="search-form"><input type="search" name="keyword" th:value="${keyword}" placeholder="Tìm tên hoặc mô tả danh mục…"><input type="hidden" name="size" th:value="${size}"><button class="button" type="submit">Tìm kiếm</button></form>
+        <span class="result-count" th:text="${categories.totalElements} + ' danh mục'"></span>
+    </div>
+    <div class="table-card">
+        <table class="data-table">
+            <thead><tr><th>Danh mục</th><th>Mô tả</th><th>Số sản phẩm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${categories.content}">
+                <td><strong class="category-name" th:text="${c.name}">Tên danh mục</strong></td>
+                <td th:text="${c.description != null and !#strings.isEmpty(c.description) ? c.description : '—'}">Mô tả</td>
+                <td th:text="${c.productCount}">0</td>
+                <td><span class="status-pill" th:classappend="${c.active ? ' is-active' : ' is-inactive'}" th:text="${c.active ? 'Đang hoạt động' : 'Đã ngưng'}">Trạng thái</span></td>
+                <td><div class="row-actions"><a th:href="@{/categories/edit/{id}(id=${c.id})}">Sửa</a><form th:action="@{/categories/delete/{id}(id=${c.id})}" method="post" onsubmit="return confirm('Xóa danh mục này?')"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit" class="danger-text">Xóa</button></form></div></td>
+            </tr>
+            <tr th:if="${categories.empty}"><td colspan="5" class="empty-state">Chưa có danh mục phù hợp.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav class="pagination" th:if="${categories.totalPages > 1}" aria-label="Phân trang danh mục">
+        <a th:if="${categories.hasPrevious()}" th:href="@{/categories(page=${categories.number - 1},size=${size},keyword=${keyword})}">‹</a>
+        <a th:each="p : ${#numbers.sequence(0, categories.totalPages - 1)}" th:href="@{/categories(page=${p},size=${size},keyword=${keyword})}" th:text="${p + 1}" th:classappend="${p == categories.number ? ' is-current' : ''}">1</a>
+        <a th:if="${categories.hasNext()}" th:href="@{/categories(page=${categories.number + 1},size=${size},keyword=${keyword})}">›</a>
+    </nav>
+</main>
+</body>
+</html>
