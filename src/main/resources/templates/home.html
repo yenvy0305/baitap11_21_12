@@ -24,6 +24,11 @@
         <div><span class="feature-number">02</span><span><strong>Chất liệu chọn lọc</strong><small>Thoải mái trong từng chuyển động</small></span></div>
         <div><span class="feature-number">03</span><span><strong>Dấu ấn của bạn</strong><small>Tự tin với phong cách riêng</small></span></div>
     </section>
+    <section class="store-counts" th:if="${currentUser == null}">
+        <div><strong th:text="${productCount}">0</strong><span>SẢN PHẨM</span></div>
+        <div><strong th:text="${userCount}">0</strong><span>THÀNH VIÊN</span></div>
+        <p>Những lựa chọn mới đang chờ bạn khám phá.</p>
+    </section>
 </main>
 <footer class="site-footer"><span>UTE FASHION HOUSE</span><span>THỜI TRANG · PHONG CÁCH · CẢM HỨNG</span></footer>
 </body>

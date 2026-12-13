@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Quản lý trang cá nhân')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="form-page profile-page">
+    <a class="text-link" th:href="@{/dashboard}">← Quay lại trang cá nhân</a>
+    <section class="form-card profile-card">
+        <p class="eyebrow">UTE FASHION · TÀI KHOẢN CỦA BẠN</p>
+        <h1>Quản lý trang cá nhân</h1>
+        <p class="muted profile-intro">Cập nhật thông tin liên hệ, ảnh đại diện hoặc mật khẩu đăng nhập.</p>
+
+        <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+        <div class="alert alert-error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+
+        <form th:object="${profileForm}" th:action="@{/account/profile}" method="post" enctype="multipart/form-data" class="data-form profile-form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <div class="profile-avatar-block">
+                <img class="profile-avatar-preview" th:src="${profileForm.images != null and !#strings.isEmpty(profileForm.images) ? profileForm.images : '/images/avatar-user.svg'}" alt="Ảnh đại diện hiện tại">
+                <div>
+                    <strong>Ảnh đại diện</strong>
+                    <p class="muted">JPG, PNG hoặc WEBP · tối đa 2 MB</p>
+                    <input id="avatar" type="file" th:field="*{avatar}" accept="image/jpeg,image/png,image/webp">
+                </div>
+            </div>
+
+            <label for="fullName">Họ và tên</label>
+            <input id="fullName" type="text" th:field="*{fullName}" maxlength="150" required>
+            <small class="field-error" th:errors="*{fullName}"></small>
+
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" type="tel" th:field="*{phone}" placeholder="0912345678" autocomplete="tel">
+            <small class="field-error" th:errors="*{phone}"></small>
+
+            <label for="username">Tên đăng nhập</label>
+            <input id="username" type="text" th:field="*{username}" readonly>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" th:field="*{email}" readonly>
+
+            <div class="profile-section-title">
+                <h2>Đổi mật khẩu</h2>
+                <p class="muted">Để trống nếu bạn chưa muốn đổi mật khẩu.</p>
+            </div>
+            <label for="currentPassword">Mật khẩu hiện tại</label>
+            <input id="currentPassword" type="password" th:field="*{currentPassword}" autocomplete="current-password">
+            <label for="newPassword">Mật khẩu mới</label>
+            <input id="newPassword" type="password" th:field="*{newPassword}" minlength="6" autocomplete="new-password">
+            <label for="confirmPassword">Xác nhận mật khẩu mới</label>
+            <input id="confirmPassword" type="password" th:field="*{confirmPassword}" minlength="6" autocomplete="new-password">
+
+            <div class="form-actions">
+                <button class="button" type="submit">Lưu thay đổi <span aria-hidden="true">↗</span></button>
+                <a class="button button-outline" th:href="@{/dashboard}">Hủy</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

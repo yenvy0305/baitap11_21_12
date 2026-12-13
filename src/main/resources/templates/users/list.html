@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Quản lý người dùng')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="management-page">
+    <div class="page-heading">
+        <div><p class="eyebrow">UTE FASHION · ADMIN</p><h1>Người dùng</h1><p class="muted">Quản lý tài khoản, vai trò và trạng thái hoạt động.</p></div>
+        <a class="button" th:href="@{/users/create}">Thêm người dùng <span aria-hidden="true">＋</span></a>
+    </div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="management-toolbar">
+        <form th:action="@{/users}" method="get" class="search-form">
+            <input type="search" name="keyword" th:value="${keyword}" placeholder="Tìm username, email hoặc họ tên…">
+            <input type="hidden" name="size" th:value="${size}">
+            <button class="button" type="submit">Tìm kiếm</button>
+        </form>
+        <span class="result-count" th:text="${users.totalElements} + ' tài khoản'"></span>
+    </div>
+    <div class="table-card">
+        <table class="data-table">
+            <thead><tr><th>Thành viên</th><th>Email</th><th>Vai trò</th><th>Sản phẩm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="u : ${users.content}">
+                <td><div class="member-cell"><img class="table-avatar" th:src="${u.images != null ? u.images : '/images/avatar-user.svg'}" alt=""><span><strong th:text="${u.fullName}">Tên người dùng</strong><small th:text="${u.username}">username</small></span></div></td>
+                <td th:text="${u.email}">email</td>
+                <td><span class="role-pill" th:text="${u.roleName}">USER</span></td>
+                <td th:text="${u.productCount}">0</td>
+                <td><span class="status-pill" th:classappend="${u.enabled ? ' is-active' : ' is-inactive'}" th:text="${u.enabled ? 'Hoạt động' : 'Chưa kích hoạt'}">Hoạt động</span></td>
+                <td><div class="row-actions"><a th:href="@{/users/edit/{id}(id=${u.id})}">Sửa</a><form th:action="@{/users/delete/{id}(id=${u.id})}" method="post" onsubmit="return confirm('Xóa tài khoản này?')"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit" class="danger-text">Xóa</button></form></div></td>
+            </tr>
+            <tr th:if="${users.empty}"><td colspan="6" class="empty-state">Chưa có tài khoản phù hợp.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav class="pagination" th:if="${users.totalPages > 1}" aria-label="Phân trang người dùng">
+        <a th:if="${users.hasPrevious()}" th:href="@{/users(page=${users.number - 1},size=${size},keyword=${keyword})}">‹</a>
+        <a th:each="p : ${#numbers.sequence(0, users.totalPages - 1)}" th:href="@{/users(page=${p},size=${size},keyword=${keyword})}" th:text="${p + 1}" th:classappend="${p == users.number ? ' is-current' : ''}">1</a>
+        <a th:if="${users.hasNext()}" th:href="@{/users(page=${users.number + 1},size=${size},keyword=${keyword})}">›</a>
+    </nav>
+</main>
+</body>
+</html>

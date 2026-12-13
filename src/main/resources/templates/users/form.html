@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Tài khoản người dùng')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="form-page">
+    <a class="text-link" th:href="@{/users}">← Quay lại danh sách</a>
+    <section class="form-card">
+        <p class="eyebrow">UTE FASHION · ADMIN</p>
+        <h1 th:text="${mode == 'create' ? 'Thêm người dùng' : 'Chỉnh sửa người dùng'}">Tài khoản</h1>
+        <div class="alert alert-error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+        <form th:object="${userDTO}" th:action="${mode == 'create'} ? @{/users/create} : @{/users/edit/{id}(id=${userDTO.id})}" method="post" class="data-form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label for="username">Tên đăng nhập</label><input id="username" type="text" th:field="*{username}" required>
+            <small class="field-error" th:errors="*{username}"></small>
+            <label for="email">Email</label><input id="email" type="email" th:field="*{email}" required>
+            <small class="field-error" th:errors="*{email}"></small>
+            <label for="fullName">Họ và tên</label><input id="fullName" type="text" th:field="*{fullName}" required>
+            <small class="field-error" th:errors="*{fullName}"></small>
+            <label for="roleName">Vai trò</label><select id="roleName" th:field="*{roleName}"><option th:each="r : ${roles}" th:value="${r.name}" th:text="${r.name}">USER</option></select>
+            <label for="password" th:text="${mode == 'create' ? 'Mật khẩu ban đầu' : 'Mật khẩu mới (để trống nếu giữ nguyên)'}">Mật khẩu</label>
+            <input id="password" type="password" name="password" autocomplete="new-password" th:required="${mode == 'create'}" minlength="6">
+            <label class="check-row"><input type="checkbox" th:field="*{enabled}"> Tài khoản được phép đăng nhập</label>
+            <div class="form-actions"><button class="button" type="submit" th:text="${mode == 'create' ? 'Tạo tài khoản' : 'Lưu thay đổi'}">Lưu</button><a class="button button-outline" th:href="@{/users}">Hủy</a></div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

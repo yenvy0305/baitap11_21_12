@@ -22,9 +22,12 @@ public class UserDTO {
 	@NotBlank
 	private String fullName;
 	private String images;
+	private String phone;
 
 	private Long roleId;
 	private String roleName;
 	private boolean enabled;
 	private LocalDateTime createdAt;
+	private long productCount;
+	private String password;
 }

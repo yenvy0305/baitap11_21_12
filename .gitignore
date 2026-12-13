@@ -34,3 +34,6 @@ build/
 
 # Local secrets
 .env
+
+# User uploaded profile images
+uploads/

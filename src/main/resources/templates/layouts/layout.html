@@ -19,8 +19,11 @@
 
     <nav class="main-nav" aria-label="Điều hướng chính">
         <a th:href="@{/}">Trang chủ</a>
-        <a href="#collection">Bộ sưu tập</a>
-        <a href="#story">Câu chuyện</a>
+        <a th:if="${currentUser != null}" th:href="@{/products}">Sản phẩm</a>
+        <a th:if="${currentUser != null}" th:href="@{/account/profile}">Quản lý cá nhân</a>
+        <a th:if="${currentUser != null and currentUser.roleName == 'ADMIN'}" th:href="@{/users}">Người dùng</a>
+        <a th:if="${currentUser == null}" th:href="@{/#collection}">Bộ sưu tập</a>
+        <a th:if="${currentUser == null}" th:href="@{/#story}">Câu chuyện</a>
     </nav>
 
     <div class="header-actions" th:if="${currentUser != null}">

@@ -12,5 +12,12 @@ public interface UserMapper {
 
 	@Mapping(target = "roleId", source = "role.id")
 	@Mapping(target = "roleName", source = "role.name")
+	@Mapping(target = "productCount", ignore = true)
+	@Mapping(target = "password", ignore = true)
 	UserDTO toDto(User user);
+
+	@Mapping(target = "role", ignore = true)
+	@Mapping(target = "products", ignore = true)
+	@Mapping(target = "password", ignore = true)
+	User toEntity(UserDTO dto);
 }
