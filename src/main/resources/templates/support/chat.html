@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Chat hỗ trợ')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="support-page" id="support-chat" th:attr="data-room-id=${customerId},data-self-id=${customerId},data-history-url=@{/api/support/me/messages}">
+    <div class="support-heading"><div><p class="eyebrow">UTE FASHION · CUSTOMER CARE</p><h1>Trò chuyện với<br><em>người bán.</em></h1><p class="muted">Gửi câu hỏi về sản phẩm hoặc đơn hàng. Nhân viên hỗ trợ sẽ phản hồi tại đây.</p><a class="text-link" th:href="@{/support/chat}">← Chọn cách hỗ trợ khác</a></div><div class="support-status"><span></span> KẾT NỐI TRỰC TIẾP</div></div>
+    <section class="chat-panel" aria-label="Cuộc trò chuyện hỗ trợ">
+        <div class="chat-panel-head"><div class="support-avatar">U</div><div><strong>UTE Fashion Support</strong><small>Đội ngũ chăm sóc khách hàng</small></div></div>
+        <div class="chat-messages" data-chat-messages aria-live="polite"><p class="chat-empty">Đang tải cuộc trò chuyện…</p></div>
+        <form class="chat-compose" data-chat-form><input data-chat-input maxlength="2000" placeholder="Nhập tin nhắn của bạn…" aria-label="Tin nhắn" autocomplete="off"><button class="button" type="submit">Gửi <span aria-hidden="true">↗</span></button></form>
+        <p class="chat-connection" data-chat-status>Đang kết nối…</p>
+    </section>
+</main>
+<script th:src="@{/js/support-chat.js}" defer></script>
+</body>
+</html>

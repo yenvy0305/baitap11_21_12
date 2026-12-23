@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Trợ lý ảo')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="support-page" id="virtual-assistant">
+    <div class="support-heading"><div><p class="eyebrow">UTE FASHION · VIRTUAL ASSISTANT</p><h1>Xin chào, mình<br><em>có thể giúp gì?</em></h1><p class="muted">Mình có thể tìm sản phẩm, báo giá và tình trạng hàng. <a class="text-link" th:href="@{/support/chat}">Chọn chat với người bán</a></p></div><div class="support-status"><span></span> TRỢ LÝ TỰ ĐỘNG</div></div>
+    <section class="chat-panel" aria-label="Trò chuyện với trợ lý ảo">
+        <div class="chat-panel-head"><div class="support-avatar">✦</div><div><strong>Trợ lý ảo UTE Fashion</strong><small>Trả lời tự động · Dữ liệu sản phẩm cửa hàng</small></div></div>
+        <div class="chat-messages" data-assistant-messages aria-live="polite"><article class="chat-bubble"><div class="chat-bubble-meta"><strong>Trợ lý ảo</strong></div><p>Xin chào! Bạn có thể hỏi tên sản phẩm, giá, tình trạng còn hàng hoặc chính sách giao hàng.</p></article></div>
+        <form class="chat-compose" data-assistant-form><input data-assistant-input maxlength="2000" placeholder="Ví dụ: Áo sơ mi này giá bao nhiêu?" aria-label="Tin nhắn cho trợ lý ảo" autocomplete="off"><button class="button" type="submit">Gửi <span aria-hidden="true">↗</span></button></form>
+        <p class="chat-connection" data-assistant-status>Đang kết nối…</p>
+    </section>
+</main>
+<script th:src="@{/js/virtual-assistant.js}" defer></script>
+</body>
+</html>

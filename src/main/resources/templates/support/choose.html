@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Chọn hỗ trợ')}"></head>
+<body class="site-page">
+<header th:replace="~{layouts/layout :: header}"></header>
+<main class="support-page">
+    <div class="support-heading"><div><p class="eyebrow">UTE FASHION · CUSTOMER CARE</p><h1>Bạn muốn được<br><em>hỗ trợ thế nào?</em></h1><p class="muted">Chọn trợ lý ảo để được giải đáp nhanh hoặc trò chuyện trực tiếp với người bán.</p></div></div>
+    <section class="support-choice-grid" aria-label="Chọn cách hỗ trợ">
+        <a class="support-choice" th:href="@{/support/assistant}"><span class="support-choice-icon">✦</span><span class="eyebrow">PHẢN HỒI TỨC THÌ</span><h2>Trợ lý ảo</h2><p>Hỏi về sản phẩm, giá, tồn kho và một số chính sách cửa hàng.</p><span class="support-choice-link">Bắt đầu trò chuyện <b aria-hidden="true">↗</b></span></a>
+        <a class="support-choice" th:href="@{/support/human}"><span class="support-choice-icon">U</span><span class="eyebrow">HỖ TRỢ TRỰC TIẾP</span><h2>Chat với người bán</h2><p>Nhân viên cửa hàng có thể tư vấn riêng và trao đổi về đơn hàng của bạn.</p><span class="support-choice-link">Chat ngay <b aria-hidden="true">↗</b></span></a>
+    </section>
+</main>
+</body>
+</html>

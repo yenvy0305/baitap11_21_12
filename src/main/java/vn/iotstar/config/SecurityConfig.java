@@ -28,6 +28,7 @@ public class SecurityConfig {
 				.requestMatchers("/", "/login", "/register", "/verify-otp", "/resend-register-otp",
 						"/forgot-password", "/reset-password", "/css/**", "/js/**", "/images/**",
 						"/uploads/avatars/**", "/error", "/access-denied", "/favicon.ico").permitAll()
+				.requestMatchers("/ws/**").authenticated()
 				.requestMatchers("/categories/**", "/users/**").hasRole("ADMIN")
 				.requestMatchers("/products/**").hasRole("ADMIN")
 				.requestMatchers("/dashboard").authenticated()
